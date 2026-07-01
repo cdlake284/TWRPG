@@ -3,184 +3,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>더월드 알피지 조합 도우미</title>
+<title>광윤이와 함께하는 더월드 세상</title>
 
 <style>
-body{font-family:Arial,sans-serif;max-width:1600px;margin:auto;padding:20px;background:#f5f5f5;}
+body{font-family:Arial,sans-serif;max-width:2800px;margin:auto;padding:20px;background:#f5f5f5;}
 h1{text-align:center;}
-input{width:100%;padding:12px;font-size:18px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;}
+input,select{padding:10px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;}
+input{width:100%;}
 button{cursor:pointer;border:none;border-radius:6px;padding:7px 10px;margin:4px;}
 
 .tab-wrap{display:flex;gap:8px;margin:15px 0;}
-.tab-btn{flex:1;background:#e5e7eb;font-weight:bold;font-size:16px;padding:12px;}
+.tab-btn{flex:1;background:#e5e7eb;font-weight:bold;font-size:30px;padding:12px;}
 .tab-btn.active{background:#2563eb;color:white;}
 .tab-content{display:none;}
 .tab-content.active{display:block;}
 
+.rainbow-title span:nth-child(7n+1){color:#ef4444;}
+.rainbow-title span:nth-child(7n+2){color:#f97316;}
+.rainbow-title span:nth-child(7n+3){color:#eab308;}
+.rainbow-title span:nth-child(7n+4){color:#22c55e;}
+.rainbow-title span:nth-child(7n+5){color:#3b82f6;}
+.rainbow-title span:nth-child(7n+6){color:#6366f1;}
+.rainbow-title span:nth-child(7n){color:#a855f7;}
+
+.rainbow-title{
+    font-weight:900;
+    font-size:56px;
+    letter-spacing:2px;
+}
+@keyframes sparkle{
+    0%,80%,100%{
+        filter:brightness(1);
+        text-shadow:none;
+        transform:scale(1);
+    }
+
+    40%{
+        filter:brightness(2);
+        text-shadow:
+            0 0 8px white,
+            0 0 16px white,
+            0 0 24px white;
+        transform:scale(1.3);
+    }
+}
+.rainbow-title span{
+    display:inline-block;
+    animation:sparkle 2.5s infinite;
+    transition:transform 0.2s;
+}
+.rainbow-title span:nth-child(1){animation-delay:0s;}
+.rainbow-title span:nth-child(2){animation-delay:0.1s;}
+.rainbow-title span:nth-child(3){animation-delay:0.2s;}
+.rainbow-title span:nth-child(4){animation-delay:0.3s;}
+.rainbow-title span:nth-child(5){animation-delay:0.4s;}
+.rainbow-title span:nth-child(6){animation-delay:0.5s;}
+.rainbow-title span:nth-child(7){animation-delay:0.6s;}
+.rainbow-title span:nth-child(8){animation-delay:0.7s;}
+.rainbow-title span:nth-child(9){animation-delay:0.8s;}
+.rainbow-title span:nth-child(10){animation-delay:0.9s;}
+.rainbow-title span:nth-child(11){animation-delay:1.0s;}
+.rainbow-title span:nth-child(12){animation-delay:1.1s;}
+.rainbow-title span:nth-child(13){animation-delay:1.2s;}
+.rainbow-title span:nth-child(14){animation-delay:1.3s;}
+.rainbow-title span:nth-child(15){animation-delay:1.4s;}
+.rainbow-title span:nth-child(16){animation-delay:1.5s;}
+    
 .add-btn{background:#2563eb;color:white;}
 .clear-btn{background:#555;color:white;}
 .reset-btn{background:#dc2626;color:white;}
 
-.item,.planner,.side-panel{background:white;border:1px solid #ddd;border-radius:10px;padding:18px;margin-top:12px;}
+.item,.planner,.side-panel{
+    background:white;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:18px;
+    margin-top:12px;
+}
+.panel-title{
+    background:#3f3f46;
+    color:white;
+    margin:-18px -18px 15px -18px;
+    padding:12px 18px;
+    border-radius:10px 10px 0 0;
+    font-size:24px;
+    font-weight:bold;
+}
+    
 .section{margin-top:16px;padding-top:12px;border-top:1px solid #ddd;}
 .small{color:#666;font-size:14px;}
 
-.farm-layout{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) 420px;
-    gap:16px;
-    align-items:start;
-}
-
-.side-panel{
-    position:sticky;
-    top:20px;
-}
+.farm-layout{display:grid;grid-template-columns:720px minmax(0,1fr);gap:16px;align-items:start;}
+.side-panel{position:sticky;top:20px;}
 
 .badge{display:inline-block;background:#eee;padding:6px 10px;margin:4px;border-radius:6px;cursor:pointer;}
 .badge:hover{background:#dcdcdc;}
 
-.kind{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:bold;margin-left:6px;white-space:nowrap;}
+.kind{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:bold;margin-left:4px;white-space:nowrap;}
 .craft{background:#e0f2fe;color:#0369a1;}
 .dropitem{background:#fef3c7;color:#92400e;}
 .shop{background:#dcfce7;color:#166534;}
 .done{background:#bbf7d0;color:#166534;}
 .missing{background:#fee2e2;color:#b91c1c;}
 
-.owned-toggle{background:#e5e7eb;color:#374151;font-weight:bold;}
-.owned-toggle.active{background:#22c55e;color:white;}
+.item-icon{width:60px;height:60px;object-fit:cover;border-radius:4px;border:1px solid #555;margin-right:6px;vertical-align:middle;flex-shrink:0;background:#111;}
+.item-icon-small{width:26px;height:26px;object-fit:cover;border-radius:4px;border:1px solid #555;margin-right:5px;vertical-align:middle;flex-shrink:0;background:#111;}
+.title-with-icon{display:inline-flex;align-items:center;gap:4px;}
 
 .target-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
-.target-chip{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;padding:6px 10px;margin:3px;}
-.target-chip span{cursor:pointer;}
+.target-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;margin:3px;background:#f3f4f6;border-radius:8px;}
 .target-chip button{background:#ef4444;color:white;padding:2px 6px;margin:0;font-size:12px;}
 
-.total-card,.material-card,.craft-card,.target-detail-card{
-    background:#f8f8f8;
-    border:1px solid #ddd;
-    border-radius:8px;
-    padding:10px;
-    margin:8px 0;
-}
+#targetDetails{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+#craftMaterials{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
 
-.total-card{
-    background:white;
-    border:2px solid #d1d5db;
-}
-
+.total-card,.material-card,.craft-card,.target-detail-card{background:#f8f8f8;border:1px solid #ddd;border-radius:8px;padding:10px;margin:8px 0;}
+.total-card{background:white;border:2px solid #d1d5db;}
 .done-card{background:#ecfdf5;border-color:#86efac;}
 
-.monster-title{
-    font-size:21px;
-    font-weight:700;
-    color:#374151;
-    margin-bottom:10px;
-}
-
+.monster-title{font-size:21px;font-weight:700;color:#374151;margin-bottom:10px;}
 .total-title,.material-title,.craft-title,.target-detail-title{font-weight:bold;cursor:pointer;}
 .total-title:hover,.material-title:hover,.craft-title:hover,.target-detail-title:hover{text-decoration:underline;}
-
 .material-drop{margin-top:6px;color:#444;font-size:14px;}
 
-.item-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:8px;
-    margin-top:8px;
-}
-
-.grid-card{
-    background:#f8f8f8;
-    border:1px solid #ddd;
-    border-radius:8px;
-    padding:10px;
-}
-
+.item-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;}
+.grid-card{background:#f8f8f8;border:1px solid #ddd;border-radius:8px;padding:8px;}
 .grid-card.done-card{background:#ecfdf5;border-color:#86efac;}
 
-.row-card{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    flex-wrap:wrap;
-}
+.row-card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.item-main{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;min-width:0;}
 
-.item-main{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    flex-wrap:wrap;
-    min-width:260px;
-}
-
-.item-controls{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    flex-wrap:nowrap;
-    margin-left:auto;
-}
-
-.qty-btn{background:#e5e7eb;font-weight:bold;padding:4px 9px;}
-.qty-num{font-weight:bold;min-width:20px;text-align:center;}
+.item-controls{display:flex;align-items:center;gap:3px;flex-wrap:nowrap;margin-left:6px;font-size:13px;}
+.qty-btn{background:#e5e7eb;font-weight:bold;padding:2px 6px;margin:1px;}
+.qty-num{font-weight:bold;min-width:16px;text-align:center;}
 .remain{font-weight:bold;white-space:nowrap;}
 .remain.need{color:#dc2626;}
 .remain.done-text{color:#16a34a;}
 
-.craft-card{
-    display:grid;
-    grid-template-columns:1.6fr 1fr;
-    gap:10px;
-    align-items:center;
-}
+.direct-inline-card{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.direct-inline-card .item-controls{margin-left:2px;}
+.direct-inline-card .kind{margin-left:2px;}
 
-.craft-left{min-width:0;}
-.craft-material-list{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-    justify-content:flex-start;
+.sort-control{display:flex;align-items:center;gap:8px;margin:8px 0 12px 0;font-size:14px;}
+.difficulty-section{margin-top:14px;padding:12px;border:2px solid #d1d5db;border-radius:10px;background:#fff;}
+.difficulty-title{font-size:22px;font-weight:800;margin-bottom:10px;color:#111827;display:flex;align-items:center;gap:8px;}
+.difficulty-count{font-size:13px;font-weight:700;background:#e5e7eb;color:#374151;padding:3px 8px;border-radius:999px;}
+.difficulty-section.diff-sealed{
+    border-color:#94a3b8;
+    background:#f8fafc;
 }
-
-.simple-material{
-    display:inline-block;
-    background:#f1f5f9;
-    border:1px solid #e2e8f0;
-    border-radius:999px;
-    padding:5px 9px;
-    font-size:13px;
-    cursor:pointer;
-    white-space:nowrap;
-}
-
+.difficulty-section.diff-trash{border-color:#d1d5db;background:#f9fafb;}
+.difficulty-section.diff-low{border-color:#93c5fd;background:#eff6ff;}
+.difficulty-section.diff-mid{border-color:#fcd34d;background:#fffbeb;}
+.difficulty-section.diff-king{border-color:#fca5a5;background:#fff1f2;}
+.difficulty-section.diff-final{border-color:#c4b5fd;background:#f5f3ff;}
+.difficulty-section.diff-last{border-color:#a7f3d0;background:#ecfdf5;}
+.difficulty-section.diff-unknown{border-color:#9ca3af;background:#f3f4f6;}
+    
+.craft-card{display:flex;flex-direction:column;gap:8px;align-items:stretch;}
+.craft-material-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;}
+.simple-material{display:inline-flex;align-items:center;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap;}
 .simple-material:hover{background:#e2e8f0;}
+.simple-material.done-card{background:#ecfdf5;border-color:#86efac;color:#166534;font-weight:bold;}
 
-.detail-material-list{
-    margin-top:8px;
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-}
-
-.detail-material{
-    background:white;
-    border:1px solid #e5e7eb;
-    border-radius:8px;
-    padding:8px;
-}
-
-.detail-material.done-card{
-    background:#ecfdf5;
-    border-color:#86efac;
-}
-
-.detail-material-name{
-    font-weight:bold;
-    cursor:pointer;
-}
-
+.detail-material-list{margin-top:8px;display:flex;flex-direction:column;gap:6px;}
+.detail-material{background:white;border:1px solid #e5e7eb;border-radius:8px;padding:8px;cursor:pointer;}
+.detail-material.done-card{background:#ecfdf5;border-color:#86efac;}
+.detail-material-name{font-weight:bold;cursor:pointer;}
 .detail-material-name:hover{text-decoration:underline;}
+
+.owned-toggle{background:#e5e7eb;color:#374151;font-weight:bold;}
+.owned-toggle.active{background:#22c55e;color:white;}
 
 .progress-wrap{background:#e5e7eb;border-radius:999px;height:14px;margin:8px 0 16px 0;overflow:hidden;}
 .progress-bar{height:100%;background:#22c55e;width:0%;}
@@ -188,11 +181,10 @@ button{cursor:pointer;border:none;border-radius:6px;padding:7px 10px;margin:4px;
 @media(max-width:1100px){
     .farm-layout{grid-template-columns:1fr;}
     .side-panel{position:static;}
+    #targetDetails,#craftMaterials,.item-grid{grid-template-columns:1fr;}
 }
-
 @media(max-width:700px){
-    .item-grid{grid-template-columns:1fr;}
-    .craft-card{grid-template-columns:1fr;}
+    #targetDetails,#craftMaterials,.item-grid{grid-template-columns:1fr;}
     .row-card{align-items:flex-start;}
     .item-controls{margin-left:0;flex-wrap:wrap;}
 }
@@ -201,7 +193,15 @@ button{cursor:pointer;border:none;border-radius:6px;padding:7px 10px;margin:4px;
 
 <body>
 
-<h1>더월드 알피지 조합 도우미</h1>
+<h1 class="rainbow-title">
+    <span>광</span><span>윤</span><span>이</span><span>와</span>
+    <span> </span>
+    <span>함</span><span>께</span><span>하</span><span>는</span>
+    <span> </span>
+    <span>더</span><span>월</span><span>드</span>
+    <span> </span>
+    <span>세</span><span>상</span>
+</h1>
 
 <div class="tab-wrap">
     <button class="tab-btn active" onclick="showTab('itemTab')">아이템 정보</button>
@@ -226,33 +226,32 @@ button{cursor:pointer;border:none;border-radius:6px;padding:7px 10px;margin:4px;
 
 <div id="farmTab" class="tab-content">
     <div class="farm-layout">
-        <div class="planner">
-            <h2>목표 아이템 목록</h2>
-            <div id="targetList" class="target-row small">아직 추가된 목표 아이템이 없습니다.</div>
-            <button class="clear-btn" onclick="clearTargets()">목록 전체 삭제</button>
-            <button class="reset-btn" onclick="clearInventory()">보유 수량 초기화</button>
-
-            <div class="section">
-                <h2>파밍 진행도</h2>
-                <div id="progressArea"></div>
-            </div>
-
-            <div class="section">
-                <h2>조합 필요 아이템</h2>
-                <div id="craftMaterials" class="small">조합 아이템이 있으면 여기에 표시됩니다.</div>
-            </div>
-
-            <div class="section">
-                <h2>직접 파밍 필요 재료</h2>
-                <div id="totalMaterials" class="small">목표 아이템을 추가하면 여기에 총합이 표시됩니다.</div>
-            </div>
-        </div>
-
         <div class="side-panel">
-            <h2>목표 아이템 상세</h2>
+            <div class="panel-title">목표 아이템</div>
+            <div id="targetList" class="target-row small">아직 추가된 목표 아이템이 없습니다.</div>
+
+            <div style="margin-top:8px;">
+                <button class="clear-btn" onclick="clearTargets()">목록 전체 삭제</button>
+                <button class="reset-btn" onclick="clearInventory()">보유 수량 초기화</button>
+            </div>
+
             <div id="targetDetails" class="small">목표 아이템을 추가하면 여기에 상세 재료가 표시됩니다.</div>
         </div>
-    </div>
+
+        <div>
+    <div class="planner">
+    <div class="panel-title">파밍 진행도</div>
+    <div id="progressArea"></div>
+</div>
+
+    <div class="planner">
+    <div class="panel-title">필요한 조합 아이템</div>
+    <div id="craftMaterials"></div>
+</div>
+            
+    <div class="planner">
+    <div class="panel-title">필요한 재료</div>
+    <div id="totalMaterials"></div>
 </div>
 
 <script>
@@ -260,13 +259,14 @@ let items = [];
 let nameMap = {};
 let targets = JSON.parse(localStorage.getItem("targets") || "[]");
 let inventory = JSON.parse(localStorage.getItem("inventory") || "{}");
+let difficultySort = localStorage.getItem("difficultySort") || "asc";
 
 const monsterNameMap = {
   "Agareth": "아가레스",
   "Ancient Ent": "에인션트 엔트",
   "Arcane Construct": "아케인 컨스트럭트",
   "Archangel Samael": "주천사 사미엘",
-  "Blood Wraith": "블러드 레이스",
+  "Blood Wraith": "피의 망령",
   "Blue Murloc": "푸른 멀록",
   "Bone Dragon": "본 드래곤",
   "Castle Avalon Gatekeeper": "아발론 성문지기",
@@ -319,7 +319,7 @@ const monsterNameMap = {
   "Ruler of the Lav Sea Hydra": "해신 하이드라",
   "Scarab": "스캐럽",
   "Sea Guardian": "해양 수호자",
-  "Sealed Weapon": "봉인된 무기",
+  "Sealed Weapon": "마법사 왕-봉인된 무기",
   "Shadow Dragon Irbert": "암흑룡 이르베르트",
   "Shop": "상점",
   "Silverback Wolf": "실버백 울프",
@@ -347,8 +347,109 @@ const monsterNameMap = {
   "Wallachia Wraith": "왈라키아 망령",
   "Walrus": "월러스",
   "White Murloc": "하얀 멀록",
-  "Wings of Death": "죽음의 날개",
+  "Wings of Death": "데드랙트",
   "Zombie Lord": "좀비로드"
+};
+
+const difficultyOrder = [
+    "잡몹",
+    "봉인된 무기 중 선택",
+    "하위",
+    "대강급",
+    "대왕급",
+    "데발화해아",
+    "라지기스카",
+    "난이도 미지정"
+];
+    
+const monsterDifficultyMap = {
+  "아가레스": "데발화해아",
+  "에인션트 엔트": "대왕급",
+  "아케인 컨스트럭트": "라지기스카",
+  "주천사 사미엘": "대왕급",
+  "피의 망령": "하위",
+  "푸른 멀록": "잡몹",
+  "본 드래곤": "대왕급",
+  "아발론 성문지기": "하위",
+  "커럽터 렉터스": "대강급",
+  "데스 핀드": "데발화해아",
+  "마왕 베리엘": "하위",
+  "드래곤 터틀": "하위",
+  "왈라키아 공국 사도": "잡몹",
+  "왈라키아 공국 궁수": "잡몹",
+  "왈라키아 공국 암살자": "잡몹",
+  "왈라키아 공국 기병": "잡몹",
+  "왈라키아 백작": "하위",
+  "왈라키아 공국 수호병": "잡몹",
+  "왈라키아 공국 병사": "잡몹",
+  "공작 라자루스": "라지기스카",
+  "혼돈의 정령": "잡몹",
+  "이블 라바 스폰": "하위",
+  "플레임 나이트메어": "대강급",
+  "서리거미 제왕": "하위",
+  "서리거미 여왕": "하위",
+  "펄볼그": "잡몹",
+  "펄볼그 자이언트": "잡몹",
+  "펄볼그 주술사": "잡몹",
+  "펄볼그 추적자": "잡몹",
+  "지신 가이아": "라지기스카",
+  "자이언트 골렘": "하위",
+  "초록 멀록": "잡몹",
+  "바다의 수호자": "잡몹",
+  "아이스 트롤": "잡몹",
+  "아이스 트롤 사제": "잡몹",
+  "이프리트": "데발화해아",
+  "잭 오 랜턴": "하위",
+  "킹 크랩": "하위",
+  "킹콩": "하위",
+  "라바 에인션트": "하위",
+  "라바 해츨링": "잡몹",
+  "라바 스폰": "잡몹",
+  "라바 웜": "잡몹",
+  "마법사 왕": "하위",
+  "매머드": "하위",
+  "마나 에인션트": "대왕급",
+  "멀록 자이언트": "잡몹",
+  "네레이드": "데발화해아",
+  "주황 멀록": "잡몹",
+  "폴라 베어": "잡몹",
+  "폴라 베어 자이언트": "하위",
+  "자연의 수호자": "하위",
+  "보라 멀록": "잡몹",
+  "화염의 지배자 라그나르": "하위",
+  "해신 하이드라": "하위",
+  "스캐럽": "잡몹",
+  "해양 수호자": "잡몹",
+  "마법사 왕-봉인된 무기": "봉인된 무기 중 선택",
+  "암흑룡 이르베르트": "대왕급",
+  "상점": "잡몹",
+  "실버백 울프": "잡몹",
+  "해골왕 데스페리아": "대왕급",
+  "솔리드 골렘": "잡몹",
+  "서리의 혼": "하위",
+  "스피릿 비스트": "대강급",
+  "스톤 골렘": "하위",
+  "영혼 수확자 스티릭스": "라지기스카",
+  "촉수 지배자": "하위",
+  "능천사": "하위",
+  "타천사": "하위",
+  "타이드 콜러": "잡몹",
+  "트롤": "잡몹",
+  "트롤 광전사": "잡몹",
+  "트롤 로드": "잡몹",
+  "트롤 주술사": "잡몹",
+  "터틀 로드": "대강급",
+  "튜토리얼": "잡몹",
+  "언더로드 아가레스": "데발화해아",
+  "뇌신 발토라": "데발화해아",
+  "데스 나이트 로드": "하위",
+  "매드 클라운": "하위",
+  "왈라키아 괴인": "하위",
+  "왈라키아 망령": "하위",
+  "월러스": "잡몹",
+  "하얀 멀록": "잡몹",
+  "데드랙트": "하위",
+  "좀비로드": "대왕급"
 };
 
 function saveTargets(){localStorage.setItem("targets", JSON.stringify(targets));}
@@ -365,11 +466,114 @@ function displayName(name){
     const found = nameMap[name];
     return found ? (found.koreanname || found.name) : name;
 }
+const CHOSUNG_LIST = [
+    "ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ",
+    "ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"
+];
+
+function getChosung(text){
+    return String(text || "").split("").map(char => {
+        const code = char.charCodeAt(0) - 44032;
+
+        if(code >= 0 && code <= 11171){
+            return CHOSUNG_LIST[Math.floor(code / 588)];
+        }
+
+        return char;
+    }).join("");
+}
+
+function normalizeSearchText(text){
+    return String(text || "")
+        .toLowerCase()
+        .replace(/\s/g, "");
+}
 
 function displayMonsterName(name){
     return monsterNameMap[name] || name;
 }
 
+function getMonsterDifficulty(monsterName){
+    return monsterDifficultyMap[monsterName] || "난이도 미지정";
+}
+function difficultyClassName(diff){
+    if(diff === "봉인된 무기 중 선택") return "diff-sealed";
+    if(diff === "잡몹") return "diff-trash";
+    if(diff === "하위") return "diff-low";
+    if(diff === "대강급") return "diff-mid";
+    if(diff === "대왕급") return "diff-king";
+    if(diff === "데발화해아") return "diff-final";
+    if(diff === "라지기스카") return "diff-last";
+    return "diff-unknown";
+}
+
+function changeDifficultySort(value){
+    difficultySort = value;
+    localStorage.setItem("difficultySort", value);
+    updatePlanner();
+}
+
+function getItemIcon(itemName){
+    if(!itemName) return "";
+    return `images/items/${itemName.replaceAll(" ", "_")}.jpg`;
+}
+
+function itemIcon(itemName, small=false){
+    if(!itemName) return "";
+    return `
+        <img
+            class="${small ? "item-icon-small" : "item-icon"}"
+            src="${getItemIcon(itemName)}"
+            onerror="this.style.display='none'"
+        >
+    `;
+}
+function targetDetailItemIcon(itemName, small=false){
+    if(!itemName) return "";
+
+    return `
+        <img
+            class="${small ? "item-icon-small" : "item-icon"}"
+            src="${getItemIcon(itemName)}"
+            title="${itemTooltipText(itemName)}"
+            onerror="this.style.display='none'"
+        >
+    `;
+}
+function itemTooltipText(itemName){
+    const item = nameMap[itemName];
+    if(!item || !item.stats) return displayName(itemName);
+
+    const lines = [displayName(itemName)];
+
+    const statKeys = Object.keys(item.stats).filter(
+        key => key !== "active" && key !== "spec"
+    );
+
+    if(statKeys.length > 0){
+        lines.push("");
+        lines.push("[아이템 옵션]");
+
+        statKeys.forEach(key => {
+            let value = item.stats[key];
+
+            if(key.toLowerCase().includes("percent") && typeof value === "number"){
+                value = (value * 100) + "%";
+            }
+
+            lines.push(`${key}: ${value}`);
+        });
+    }
+
+    if(Array.isArray(item.stats.active) && item.stats.active.length > 0){
+        lines.push("");
+        lines.push("[사용 효과]");
+        item.stats.active.forEach(effect => lines.push(effect));
+    }
+
+    return lines.join("\n").replace(/"/g, "&quot;");
+}
+    
 function safeText(text){
     return String(text ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 }
@@ -423,7 +627,6 @@ function shopBadge(item){
 }
 
 function doneBadge(){return `<span class="kind done">완료</span>`;}
-function missingBadge(){return `<span class="kind missing">미보유</span>`;}
 
 function droppedByText(item){
     if(!item || !Array.isArray(item.dropped_by) || item.dropped_by.length === 0) return "-";
@@ -456,7 +659,10 @@ function recipeHtml(recipe){
         return `
             <div class="material-card">
                 <div class="material-title" onclick="searchByName('${safeText(materialName)}')">
-                    ${displayName(materialName)} x${count}
+                    <span class="title-with-icon">
+                        ${itemIcon(materialName, true)}
+                        ${displayName(materialName)} x${count}
+                    </span>
                     ${itemKindBadge(material)}
                     ${shopBadge(material)}
                 </div>
@@ -471,6 +677,13 @@ function addTarget(itemName){
         targets.push(itemName);
         saveTargets();
         updatePlanner();
+    }
+
+    const searchInput = document.getElementById("search");
+
+    if(searchInput){
+        searchInput.focus();
+        searchInput.select();
     }
 }
 
@@ -511,10 +724,77 @@ function removeOwned(name){
 }
 
 function toggleCraftOwned(name, needCount){
-    const current = inventory[name] || 0;
-    inventory[name] = current >= needCount ? 0 : needCount;
+    const item = nameMap[name];
+    const done = isCraftCompleteByMaterials(name, needCount);
+
+    if(done){
+        inventory[name] = 0;
+
+        if(item && Array.isArray(item.recipe)){
+            item.recipe.forEach(obj => {
+                const materialName = Object.keys(obj)[0];
+                inventory[materialName] = 0;
+            });
+        }
+    }else{
+        inventory[name] = needCount;
+
+        if(item && Array.isArray(item.recipe)){
+            item.recipe.forEach(obj => {
+                const materialName = Object.keys(obj)[0];
+                const count = obj[materialName] * needCount;
+                inventory[materialName] = count;
+            });
+        }
+    }
+
     saveInventory();
     updatePlanner();
+}
+
+function toggleCraftMaterialOwned(name, needCount){
+    const current = inventory[name] || 0;
+
+    if(current >= needCount){
+        inventory[name] = 0;
+    }else{
+        inventory[name] = needCount;
+    }
+
+    syncCraftOwnedState();
+    saveInventory();
+    updatePlanner();
+}
+
+function toggleTargetDetailMaterialOwned(name, needCount, targetIndex){
+    const usedBefore = getUsedMaterialBeforeTarget(targetIndex, name);
+    const currentTotal = inventory[name] || 0;
+    const currentForThisCard = Math.max(currentTotal - usedBefore, 0);
+
+    if(currentForThisCard >= needCount){
+        inventory[name] = Math.max(currentTotal - needCount, 0);
+    }else{
+        inventory[name] = currentTotal + needCount;
+    }
+
+    syncCraftOwnedState();
+    saveInventory();
+    updatePlanner();
+}
+
+function syncCraftOwnedState(){
+    const {craftTotals} = getPlannerData();
+
+    Object.keys(craftTotals).forEach(craftName => {
+        const needCount = craftTotals[craftName];
+        const completeByDirectMaterials = isCraftCompleteByDirectMaterialsOnly(craftName, needCount);
+
+        if(completeByDirectMaterials){
+            inventory[craftName] = needCount;
+        }else{
+            inventory[craftName] = 0;
+        }
+    });
 }
 
 function isCraftOwned(name, needCount){
@@ -526,7 +806,8 @@ function targetChipsHtml(){
 
     return targets.map(name => `
         <div class="target-chip">
-            <span onclick="searchByName('${safeText(name)}')">${displayName(name)}</span>
+            ${itemIcon(name, true)}
+            <span>${displayName(name)}</span>
             <button onclick="removeTarget('${safeText(name)}')">X</button>
         </div>
     `).join("");
@@ -540,7 +821,6 @@ function ownedControlHtml(name, needCount){
     return `
         <div class="item-controls">
             <span>필요 ${needCount}</span>
-            <span>보유</span>
             <button class="qty-btn" onclick="removeOwned('${safeText(name)}')">-</button>
             <span class="qty-num">${owned}</span>
             <button class="qty-btn" onclick="addOwned('${safeText(name)}')">+</button>
@@ -552,12 +832,10 @@ function ownedControlHtml(name, needCount){
 }
 
 function craftOwnedControlHtml(name, needCount, done){
-    const owned = isCraftOwned(name, needCount);
-
     return `
         <div class="item-controls">
-            <button class="owned-toggle ${owned ? "active" : ""}" onclick="toggleCraftOwned('${safeText(name)}', ${needCount})">
-                ${owned ? "보유" : "미보유"}
+            <button class="owned-toggle ${done ? "active" : ""}" onclick="toggleCraftOwned('${safeText(name)}', ${needCount})">
+                ${done ? "보유중" : "미보유"}
             </button>
             <span class="remain ${done ? "done-text" : "need"}">
                 ${done ? "완료" : "미완료"}
@@ -605,6 +883,18 @@ function isCraftCompleteByMaterials(craftName, needCount){
     });
 }
 
+function isCraftCompleteByDirectMaterialsOnly(craftName, needCount){
+    const item = nameMap[craftName];
+    if(!item || !Array.isArray(item.recipe)) return false;
+
+    return item.recipe.every(obj => {
+        const materialName = Object.keys(obj)[0];
+        const count = obj[materialName] * needCount;
+
+        return (inventory[materialName] || 0) >= count;
+    });
+}
+
 function isMaterialComplete(materialName, needCount){
     const material = nameMap[materialName];
 
@@ -630,11 +920,29 @@ function handleMaterialForPlanner(materialName, count, directTotals, craftTotals
     }
 }
 
+function isTargetUsedByAnotherTarget(targetName){
+    return targets.some(otherTargetName => {
+        if(otherTargetName === targetName) return false;
+
+        const otherItem = nameMap[otherTargetName];
+        if(!otherItem || !Array.isArray(otherItem.recipe)) return false;
+
+        return otherItem.recipe.some(obj => {
+            const materialName = Object.keys(obj)[0];
+            return materialName === targetName;
+        });
+    });
+}
+
 function getPlannerData(){
     const directTotals = {};
     const craftTotals = {};
 
     targets.forEach(targetName => {
+        if(isTargetUsedByAnotherTarget(targetName)){
+            return;
+        }
+
         const item = nameMap[targetName];
         if(!item) return;
 
@@ -678,6 +986,28 @@ function isTargetComplete(targetName){
     });
 }
 
+function getUsedMaterialBeforeTarget(targetIndex, materialName){
+    let used = 0;
+
+    for(let i = 0; i < targetIndex; i++){
+        const targetName = targets[i];
+        const item = nameMap[targetName];
+
+        if(!item || !Array.isArray(item.recipe)) continue;
+
+        item.recipe.forEach(obj => {
+            const name = Object.keys(obj)[0];
+            const count = obj[name];
+
+            if(name === materialName){
+                used += count;
+            }
+        });
+    }
+
+    return used;
+}
+
 function craftSimpleMaterialsHtml(craftName, needCount){
     const item = nameMap[craftName];
 
@@ -690,8 +1020,11 @@ function craftSimpleMaterialsHtml(craftName, needCount){
             ${item.recipe.map(obj => {
                 const materialName = Object.keys(obj)[0];
                 const count = obj[materialName] * needCount;
+                const done = isMaterialComplete(materialName, count);
+
                 return `
-                    <span class="simple-material" onclick="searchByName('${safeText(materialName)}')">
+                    <span class="simple-material ${done ? "done-card" : ""}" onclick="toggleCraftMaterialOwned('${safeText(materialName)}', ${count})">
+                        ${itemIcon(materialName, true)}
                         ${displayName(materialName)} x${count}
                     </span>
                 `;
@@ -734,7 +1067,7 @@ function craftMaterialsHtml(craftTotals){
     const names = Object.keys(craftTotals);
 
     if(names.length === 0){
-        return "조합 필요 아이템이 없습니다.";
+        return "필요한 조합 아이템이 없습니다.";
     }
 
     return names.map(name => {
@@ -744,17 +1077,18 @@ function craftMaterialsHtml(craftTotals){
 
         return `
             <div class="craft-card ${done ? "done-card" : ""}">
-                <div class="craft-left">
-                    <div class="row-card">
-                        <div class="item-main">
-                            <span class="craft-title" onclick="searchByName('${safeText(name)}')">
+                <div class="row-card">
+                    <div class="item-main">
+                        <span class="craft-title" onclick="searchByName('${safeText(name)}')">
+                            <span class="title-with-icon">
+                                ${itemIcon(name)}
                                 ${displayName(name)} x${needCount}
                             </span>
-                            ${itemKindBadge(item)}
-                            ${done ? doneBadge() : ""}
-                        </div>
-                        ${craftOwnedControlHtml(name, needCount, done)}
+                        </span>
+                        ${itemKindBadge(item)}
+                        ${done ? doneBadge() : ""}
                     </div>
+                    ${craftOwnedControlHtml(name, needCount, done)}
                 </div>
 
                 <div>
@@ -766,75 +1100,127 @@ function craftMaterialsHtml(craftTotals){
 }
 
 function directMaterialsHtml(directTotals){
-    const monsterGroups = {};
+    const difficultyGroups = {};
+
+    difficultyOrder.forEach(diff => {
+        difficultyGroups[diff] = {};
+    });
 
     Object.keys(directTotals).forEach(name => {
         const material = nameMap[name];
         const count = directTotals[name];
 
         const monsters = hasDropInfo(material)
-            ? material.dropped_by.map(displayMonsterName)
+            ? material.dropped_by.map(monster => displayMonsterName(monster))
             : ["드랍 몬스터 정보 없음"];
 
-        const monsterKey = monsters.join(", ");
+        const monstersByDifficulty = {};
 
-        if(!monsterGroups[monsterKey]){
-            monsterGroups[monsterKey] = [];
-        }
+        monsters.forEach(monster => {
+            const difficulty = getMonsterDifficulty(monster);
 
-        monsterGroups[monsterKey].push({name, count});
+            if(!monstersByDifficulty[difficulty]){
+                monstersByDifficulty[difficulty] = [];
+            }
+
+            monstersByDifficulty[difficulty].push(monster);
+        });
+
+        Object.keys(monstersByDifficulty).forEach(diff => {
+            if(!difficultyGroups[diff]){
+                difficultyGroups[diff] = {};
+            }
+
+            const monsterKey = monstersByDifficulty[diff].join(", ");
+
+            if(!difficultyGroups[diff][monsterKey]){
+                difficultyGroups[diff][monsterKey] = [];
+            }
+
+            difficultyGroups[diff][monsterKey].push({name, count});
+        });
     });
 
-    const monsterNames = Object.keys(monsterGroups);
+    const orderedDifficulty = difficultySort === "asc"
+        ? difficultyOrder
+        : [...difficultyOrder].reverse();
 
-    if(monsterNames.length === 0){
-        return "직접 파밍 필요 재료가 없습니다.";
+    const visibleDifficulty = orderedDifficulty.filter(diff => {
+        return difficultyGroups[diff] && Object.keys(difficultyGroups[diff]).length > 0;
+    });
+
+    if(visibleDifficulty.length === 0){
+        return "필요한 재료가 없습니다.";
     }
 
     return `
         <h3>몬스터별 파밍 리스트</h3>
-        ${monsterNames.map(monster => `
-            <div class="total-card">
-                <div class="monster-title">${monster}</div>
-                <div class="item-grid">
-                    ${monsterGroups[monster].map(entry => {
-                        const material = nameMap[entry.name];
-                        const owned = inventory[entry.name] || 0;
-                        const remain = Math.max(entry.count - owned, 0);
 
-                        return `
-                            <div class="grid-card ${remain === 0 ? "done-card" : ""}">
-                                <div class="row-card">
-                                    <div class="item-main">
-                                        <span class="total-title" onclick="searchByName('${safeText(entry.name)}')">
-                                            ${displayName(entry.name)} x${entry.count}
-                                        </span>
-                                        ${itemKindBadge(material)}
-                                        ${shopBadge(material)}
-                                        ${remain === 0 ? doneBadge() : ""}
-                                    </div>
-                                    ${ownedControlHtml(entry.name, entry.count)}
-                                </div>
+        <div class="sort-control">
+            <strong>난이도 정렬:</strong>
+            <select onchange="changeDifficultySort(this.value)">
+                <option value="asc" ${difficultySort === "asc" ? "selected" : ""}>쉬운 순</option>
+                <option value="desc" ${difficultySort === "desc" ? "selected" : ""}>어려운 순</option>
+            </select>
+        </div>
+
+        ${visibleDifficulty.map(diff => {
+            const monsterGroups = difficultyGroups[diff];
+            const monsterNames = Object.keys(monsterGroups).sort();
+            const itemCount = monsterNames.reduce((sum, monster) => sum + monsterGroups[monster].length, 0);
+
+            return `
+                <div class="difficulty-section ${difficultyClassName(diff)}">
+                    <div class="difficulty-title">
+                        ${diff}
+                        <span class="difficulty-count">${itemCount}개</span>
+                    </div>
+
+                    ${monsterNames.map(monster => `
+                        <div class="total-card">
+                            <div class="monster-title">${monster}</div>
+                            <div class="item-grid">
+                                ${monsterGroups[monster].map(entry => {
+                                    const material = nameMap[entry.name];
+                                    const owned = inventory[entry.name] || 0;
+                                    const remain = Math.max(entry.count - owned, 0);
+
+                                    return `
+                                        <div class="grid-card ${remain === 0 ? "done-card" : ""}">
+                                            <div class="direct-inline-card">
+                                                <span class="total-title" onclick="searchByName('${safeText(entry.name)}')">
+                                                    <span class="title-with-icon">
+                                                        ${itemIcon(entry.name)}
+                                                        ${displayName(entry.name)} x${entry.count}
+                                                    </span>
+                                                </span>
+                                                ${itemKindBadge(material)}
+                                                ${shopBadge(material)}
+                                                ${ownedControlHtml(entry.name, entry.count)}
+                                                ${remain === 0 ? doneBadge() : ""}
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join("")}
                             </div>
-                        `;
-                    }).join("")}
+                        </div>
+                    `).join("")}
                 </div>
-            </div>
-        `).join("")}
+            `;
+        }).join("")}
     `;
 }
-
+    
 function targetDetailsHtml(){
     if(targets.length === 0){
         return "목표 아이템을 추가하면 여기에 상세 재료가 표시됩니다.";
     }
 
-    return targets.map(targetName => {
+    return targets.map((targetName, targetIndex) => {
         const item = nameMap[targetName];
         if(!item) return "";
 
         const targetDone = isTargetComplete(targetName);
-
         let materialList = "";
 
         if(isCraftItem(item) && Array.isArray(item.recipe) && item.recipe.length > 0){
@@ -844,8 +1230,9 @@ function targetDetailsHtml(){
                         const materialName = Object.keys(obj)[0];
                         const count = obj[materialName];
                         const material = nameMap[materialName];
-                        const done = isMaterialComplete(materialName, count);
-                        const owned = inventory[materialName] || 0;
+                        const usedBefore = getUsedMaterialBeforeTarget(targetIndex, materialName);
+                        const owned = Math.max((inventory[materialName] || 0) - usedBefore, 0);
+                        const done = owned >= count;
 
                         let statusText = "";
                         if(isCraftItem(material)){
@@ -861,14 +1248,16 @@ function targetDetailsHtml(){
                         }
 
                         return `
-                            <div class="detail-material ${done ? "done-card" : ""}">
+                            <div class="detail-material ${done ? "done-card" : ""}" onclick="${isCraftItem(material) ? `toggleCraftOwned('${safeText(materialName)}', ${count})` : `toggleTargetDetailMaterialOwned('${safeText(materialName)}', ${count}, ${targetIndex})`}">
                                 <div>
-                                    <span class="detail-material-name" onclick="searchByName('${safeText(materialName)}')">
-                                        ${displayName(materialName)} x${count}
+                                    <span class="detail-material-name">
+                                        <span class="title-with-icon">
+                                            ${targetDetailItemIcon(materialName, true)}
+                                            ${displayName(materialName)} x${count}
+                                        </span>
                                     </span>
                                     ${itemKindBadge(material)}
                                     ${shopBadge(material)}
-                                    ${done ? doneBadge() : missingBadge()}
                                 </div>
                                 <div class="small">상태: ${statusText}</div>
                             </div>
@@ -880,14 +1269,16 @@ function targetDetailsHtml(){
             const owned = inventory[item.name] || 0;
             materialList = `
                 <div class="detail-material-list">
-                    <div class="detail-material ${owned >= 1 ? "done-card" : ""}">
+                    <div class="detail-material ${owned >= 1 ? "done-card" : ""}" onclick="toggleCraftMaterialOwned('${safeText(item.name)}', 1)">
                         <div>
-                            <span class="detail-material-name" onclick="searchByName('${safeText(item.name)}')">
-                                ${displayName(item.name)} x1
+                            <span class="detail-material-name">
+                                <span class="title-with-icon">
+                                    ${itemIcon(item.name, true)}
+                                    ${displayName(item.name)} x1
+                                </span>
                             </span>
                             ${itemKindBadge(item)}
                             ${shopBadge(item)}
-                            ${owned >= 1 ? doneBadge() : missingBadge()}
                         </div>
                         <div class="small">상태: ${Math.min(owned, 1)} / 1</div>
                     </div>
@@ -899,10 +1290,12 @@ function targetDetailsHtml(){
             <div class="target-detail-card ${targetDone ? "done-card" : ""}">
                 <div>
                     <span class="target-detail-title" onclick="searchByName('${safeText(targetName)}')">
-                        ${displayName(targetName)}
+                        <span class="title-with-icon">
+                            ${targetDetailItemIcon(targetName)}
+                            ${displayName(targetName)}
+                        </span>
                     </span>
                     ${itemKindBadge(item)}
-                    ${targetDone ? doneBadge() : missingBadge()}
                 </div>
                 <div class="small" style="margin-top:6px;">
                     ${targetDone ? "현재 재료 기준으로 제작 가능" : "아직 필요한 재료가 남아있음"}
@@ -973,12 +1366,23 @@ function render(keyword){
         return;
     }
 
-    const lower = keyword.toLowerCase();
+    const lower = normalizeSearchText(keyword);
+const isOnlyChosung = /^[ㄱ-ㅎ]+$/.test(lower);
 
-    const results = items.filter(item =>
-        (item.koreanname || "").toLowerCase().includes(lower) ||
-        (item.name || "").toLowerCase().includes(lower)
-    ).slice(0, 30);
+const results = items.filter(item => {
+    const korean = normalizeSearchText(item.koreanname || "");
+    const english = normalizeSearchText(item.name || "");
+    const koreanChosung = normalizeSearchText(getChosung(item.koreanname || ""));
+
+    if(isOnlyChosung){
+        return koreanChosung.includes(lower);
+    }
+
+    return (
+        korean.includes(lower) ||
+        english.includes(lower)
+    );
+}).slice(0, 30);
 
     if(results.length === 0){
         box.innerHTML = "<p>검색 결과가 없습니다.</p>";
@@ -991,7 +1395,10 @@ function render(keyword){
         return `
         <div class="item">
             <h2>
-                ${item.koreanname || item.name}
+                <span class="title-with-icon">
+                    ${itemIcon(item.name)}
+                    ${item.koreanname || item.name}
+                </span>
                 ${itemKindBadge(item)}
                 ${shopBadge(item)}
             </h2>
@@ -1000,10 +1407,35 @@ function render(keyword){
                 목표에 추가
             </button>
 
-            <p><strong>영문명:</strong> ${item.name || "-"}</p>
             <p><strong>종류:</strong> ${item.type || "-"}</p>
             <p><strong>등급:</strong> ${item.rank || "-"}</p>
-            <p><strong>설명:</strong> ${item.description || "-"}</p>
+           ${item.stats ? `
+<div style="margin-top:8px;">
+    <strong>아이템 옵션:</strong>
+    <ul style="margin:4px 0 0 20px;">
+        ${Object.keys(item.stats)
+            .filter(key => key !== "active" && key !== "spec")
+            .map(key => {
+                let value = item.stats[key];
+
+                if(key.toLowerCase().includes("percent") && typeof value === "number"){
+                    value = (value * 100) + "%";
+                }
+
+                return `<li>${key}: ${value}</li>`;
+            }).join("")}
+    </ul>
+</div>
+` : ""}
+
+${item.stats && item.stats.active && item.stats.active.length ? `
+<div style="margin-top:8px;">
+    <strong>사용 효과:</strong>
+    <ul style="margin:4px 0 0 20px;">
+        ${item.stats.active.map(effect => `<li>${effect}</li>`).join("")}
+    </ul>
+</div>
+` : ""}
 
             ${!isCraftItem(item) ? `<p><strong>드랍 몬스터:</strong> ${droppedByText(item)}</p>` : ""}
 
